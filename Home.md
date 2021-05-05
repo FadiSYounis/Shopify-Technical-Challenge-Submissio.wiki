@@ -11,10 +11,10 @@ AOV = oa_sum/ti_sum
 > The Average Order Value (AOV) is: $357.92
 
 Question2
-SELECT COUNT(OrderID) FROM Orders JOIN Shippers ON Orders.ShipperID = 	Shippers.ShipperID WHERE ShipperName = "Speedy Express";
+> SELECT COUNT(OrderID) FROM Orders JOIN Shippers ON Orders.ShipperID = 	Shippers.ShipperID WHERE ShipperName = "Speedy Express";
 54
 
-SELECT * FROM 
+> SELECT * FROM 
              (SELECT Employees.LastName, Employees.EmployeeID, COUNT(Orders.OrderID) 	
 AS "TOTAL ORDERS"
 FROM Employees INNER JOIN Orders ON Employees.EmployeeID = Orders.EmployeeID
@@ -25,7 +25,7 @@ LastName: Peacock
 EmployeeID: 4
 Orders: 40
 
-SELECT Products.ProductName, SUM(OrderDetails.Quantity) AS "OrderAmount"
+> SELECT Products.ProductName, SUM(OrderDetails.Quantity) AS "OrderAmount"
 FROM Orders JOIN Customers ON Customers.CustomerID = Orders.CustomerID
 JOIN OrderDetails ON [OrderDetails].OrderID = Orders.OrderID
 JOIN Products ON [Products].ProductID = OrderDetails.ProductID WHERE Customers.Country = 'Germany'
