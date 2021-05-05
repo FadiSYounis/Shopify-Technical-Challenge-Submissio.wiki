@@ -1,14 +1,14 @@
 Question1
-This was the wrong calculation of AOV, which resulted in $3145.13. The latter value was most likely arrived at by mistakenly calculating the total_items with the count() function instead of sum(). Whereas count() will only provide the total count of the number of rows, sum() will more accurately provide the AOV value by adding together all of the values in the total_items column.
+> This was the wrong calculation of AOV, which resulted in $3145.13. The latter value was most likely arrived at by mistakenly calculating the total_items with the count() function instead of sum(). Whereas count() will only provide the total count of the number of rows, sum() will more accurately provide the AOV value by adding together all of the values in the total_items column.
  
-To determine the correct Average Order Value (AOV), the reporting metrics are the respective sums of both 'order_amount' and 'total_items':
+> To determine the correct Average Order Value (AOV), the reporting metrics are the respective sums of both 'order_amount' and 'total_items':
 
-oa_sum = data_df['order_amount'].sum()
+> oa_sum = data_df['order_amount'].sum()
 ti_sum = data_df['total_items'].sum()
 Next divide the total order amount (oa_sum) by the total items amount (ti_sum):
 AOV = oa_sum/ti_sum
  
-The Average Order Value (AOV) is: $357.92
+> The Average Order Value (AOV) is: $357.92
 
 Question2
 SELECT COUNT(OrderID) FROM Orders JOIN Shippers ON Orders.ShipperID = 	Shippers.ShipperID WHERE ShipperName = "Speedy Express";
